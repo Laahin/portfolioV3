@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lahin | Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgPrimary: '#0B0F19',
+                        surface: '#111827',
+                        accentBlue: '#3B82F6',
+                        accentPurple: '#8B5CF6',
+                        textPrimary: '#F9FAFB',
+                        textSecondary: '#9CA3AF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['General Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    borderColor: {
+                        premium: 'rgba(255, 255, 255, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F9FAFB;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Dynamic Spotlight Border Glow */
+        .premium-card {
+            position: relative;
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), 
+                rgba(59, 130, 246, 0.6) 0%, 
+                rgba(139, 92, 246, 0.3) 50%, 
+                transparent 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.15);
+            border-color: transparent;
+        }
+
+        .premium-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Text Reveal Keyframes Animation */
+        @keyframes linear-reveal {
+            0% { max-width: 0%; }
+            100% { max-width: 100%; }
+        }
+
+        .reveal-name {
+            display: inline-block;
+            vertical-align: bottom;
+            overflow: hidden;
+            white-space: nowrap;
+            max-width: 0%;
+            animation: linear-reveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        /* Moving Neon Cyber Grid */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(59, 130, 246, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+        }
+
+        @keyframes pulse-flow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        .animate-pulse-layer { animation: pulse-flow 10s ease-in-out infinite; }
+    </style>
+</head>
+<body class="relative bg-grid selection:bg-accentBlue/30 selection:text-white">
+
+    <div class="absolute top-[-10%] left-1/4 w-[600px] h-[600px] bg-accentBlue/10 rounded-full filter blur-[140px] animate-pulse-layer pointer-events-none"></div>
+    <div class="absolute top-[20%] right-1/4 w-[500px] h-[500px] bg-accentPurple/10 rounded-full filter blur-[140px] animate-pulse-layer pointer-events-none"></div>
+
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-bgPrimary/70 border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-heading font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-accentBlue to-accentPurple flex items-center">
+                &lt;<span class="reveal-name">Lahin.dev</span>&nbsp;/&gt;
+            </a>
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-textSecondary">
+                <a href="#about" class="hover:text-textPrimary transition-colors">About</a>
+                <a href="#skills" class="hover:text-textPrimary transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-textPrimary transition-colors">Projects</a>
+                <a href="#schedule" class="hover:text-textPrimary transition-colors flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accentPurple animate-ping"></span>Book Session</a>
+                
+                <a href="mailto:itslahin71@gmail.com" class="hover:text-textPrimary transition-colors flex items-center gap-1.5 group">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-accentBlue group-hover:text-textPrimary transition-colors"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    Gmail
+                </a>
+                
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-white/5 text-textPrimary hover:bg-white/10 border border-white/10 transition-all shadow-inner">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 relative z-10">
+        
+        <section class="pt-32 pb-24 md:pt-44 md:pb-40 flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-white/5 text-xs font-mono text-textSecondary mb-8 shadow-2xl">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Compiling Solutions In Real Time
+            </div>
+            
+            <h1 class="font-heading font-bold text-5xl sm:text-7xl md:text-8xl tracking-tight text-textPrimary max-w-5xl leading-tight mb-4">
+                Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-accentBlue to-accentPurple">Lahin</span>.
+            </h1>
+            
+            <h2 class="font-heading font-semibold text-2xl sm:text-3xl md:text-4xl tracking-tight text-textSecondary max-w-4xl leading-snug mb-10">
+                Turning Ideas Into Scalable Software <br class="hidden sm:inline">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-accentBlue via-accentPurple to-pink-500">
+                    Developer • Builder
+                </span>
+            </h2>
+            
+            <p class="text-lg sm:text-xl text-textSecondary max-w-2xl font-light leading-relaxed mb-12">
+                Passionate about building scalable digital products, solving meaningful problems, and pushing the boundaries of technology.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <a href="#projects" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-accentBlue to-accentPurple text-white font-medium shadow-lg shadow-accentBlue/20 hover:opacity-95 transform hover:-translate-y-0.5 transition-all text-center">
+                    Explore Architecture
+                </a>
+                <a href="#schedule" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-surface border border-white/10 text-textPrimary font-medium hover:bg-white/5 transition-all flex items-center justify-center gap-2 shadow-xl group">
+                    Book a Meeting <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 border-t border-white/5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-px w-8 bg-accentBlue"></div>
+                        <span class="font-mono text-xs tracking-wider text-accentBlue uppercase">Matrix</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-3xl md:text-4xl text-textPrimary mb-6">Architecting Clean Structural Logic</h2>
+                    <p class="text-textSecondary leading-relaxed mb-6 text-base font-light">
+                        As an aspiring software engineer, I position myself at the intersection of complex algorithmic architectures and elegant user-centric software interfaces. My core approach centers around deep-diving structural data foundations to implement highly scalable application designs.
+                    </p>
+                    <p class="text-textSecondary leading-relaxed text-base font-light">
+                        Driven by technical curiosity, I build efficient software, optimize systems, and transform complex challenges into clean, scalable solutions.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="w-full max-w-sm aspect-square rounded-2xl bg-gradient-to-br from-surface to-bgPrimary border border-white/10 p-8 flex flex-col justify-between relative group overflow-hidden shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-accentPurple/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500/40"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/40"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/40"></div>
+                            </div>
+                            <span class="font-mono text-xs text-textSecondary/40">config.json</span>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-accentPurple/40 group-hover:text-accentPurple/70 group-hover:scale-110 transition-all duration-500 my-auto mx-auto"><path d="M10 20l4-16m2 4l4 4-4 4M8 8l-4 4 4 4"></path></svg>
+                        <div class="font-mono text-xs text-accentBlue/60 text-center select-none">// Continuously compiling scripts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-24 border-t border-white/5">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-textPrimary mb-4">Technical Competencies</h2>
+                <p class="text-textSecondary font-light">A comprehensive breakdown of toolchains, core development stacks, and environments I leverage.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="premium-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-accentBlue/10 flex items-center justify-center text-accentBlue mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14 4l-4 16"></path></svg>
+                    </div>
+                    <h3 class="text-textPrimary font-semibold text-base mb-4">Programming Languages</h3>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">C++</span><span class="text-accentBlue">Data Structures</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">Python</span><span class="text-textSecondary/50">Scripts</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">JavaScript / TS</span><span class="text-textSecondary/50">Development</span></div>
+                    </div>
+                </div>
+                <div class="premium-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-accentPurple/10 flex items-center justify-center text-accentPurple mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h3 class="text-textPrimary font-semibold text-base mb-4">Web Development</h3>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">React.js</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">Next.js</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">Tailwind CSS</span></div>
+                    </div>
+                </div>
+                <div class="premium-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-500 mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                    </div>
+                    <h3 class="text-textPrimary font-semibold text-base mb-4">Databases</h3>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">PostgreSQL</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">MongoDB</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">MySQL</span></div>
+                    </div>
+                </div>
+                <div class="premium-card rounded-2xl p-6">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 mb-5">
+                        <svg xmlns="http://www.w3.org/2000/xl" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3 class="text-textPrimary font-semibold text-base mb-4">Tools & Technologies</h3>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">Git & GitHub</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">VS Code</span></div>
+                        <div class="flex items-center justify-between text-xs font-mono"><span class="text-textSecondary">Linux Environments</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 border-t border-white/5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-px w-8 bg-accentPurple"></div>
+                        <span class="font-mono text-xs tracking-wider text-accentPurple uppercase">Production</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-3xl md:text-4xl text-textPrimary">Featured Engineering Projects</h2>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="premium-card rounded-2xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-accentBlue">C++ Infrastructure</div>
+                            <div class="flex items-center space-x-4 text-textSecondary">
+                                <a href="#" class="hover:text-textPrimary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
+                                <a href="#" class="hover:text-textPrimary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-textPrimary mb-3 group-hover:text-accentBlue transition-colors">Custom Linked Structural Allocator</h3>
+                        <p class="text-textSecondary text-sm mb-6 font-light leading-relaxed">
+                            A memory manager structured inside C++ environments utilizing specialized linked nodes to parse dynamic components with clean tracking layouts.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="font-mono text-xs text-textSecondary bg-white/5 px-2.5 py-1 rounded-md">C++</span>
+                        <span class="font-mono text-xs text-textSecondary bg-white/5 px-2.5 py-1 rounded-md">Data Structures</span>
+                    </div>
+                </div>
+
+                <div class="premium-card rounded-2xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-accentPurple">Full-Stack</div>
+                            <div class="flex items-center space-x-4 text-textSecondary">
+                                <a href="#" class="hover:text-textPrimary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
+                                <a href="#" class="hover:text-textPrimary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" x2="21" y1="14" y2="3"></line></svg></a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-textPrimary mb-3 group-hover:text-accentPurple transition-colors">Synapse Engine</h3>
+                        <p class="text-textSecondary text-sm mb-6 font-light leading-relaxed">
+                            A highly reactive collaborative web platform optimized with clean asynchronous state layers and real-time structured updates.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="font-mono text-xs text-textSecondary bg-white/5 px-2.5 py-1 rounded-md">Next.js</span>
+                        <span class="font-mono text-xs text-textSecondary bg-white/5 px-2.5 py-1 rounded-md">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="py-24 border-t border-white/5">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="h-px w-8 bg-accentPurple"></div>
+                    <span class="font-mono text-xs tracking-wider text-accentPurple uppercase">Availability</span>
+                    <div class="h-px w-8 bg-accentPurple"></div>
+                </div>
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-textPrimary text-center mb-4">Schedule a Sync Matrix</h2>
+                <p class="text-textSecondary font-light text-center max-w-xl mx-auto mb-12">Bypass email back-and-forth. Select an objective framework slot below to lock a live calendar meeting directly into my stack.</p>
+                
+                <div class="bg-surface/50 backdrop-blur-md border border-white/5 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl">
+                    <div class="md:col-span-5 p-8 border-b md:border-b-0 md:border-r border-white/5 bg-bgPrimary/40">
+                        <div class="flex items-center gap-2 text-xs font-mono text-textSecondary mb-6">
+                            <span class="w-2 h-2 rounded-full bg-accentPurple animate-ping"></span>
+                            Live Cal Booking
+                        </div>
+                        <h3 class="text-xl font-semibold text-textPrimary mb-2">Technical Sync Chat</h3>
+                        <p class="text-xs text-textSecondary font-mono mb-6">30 Min Session &bull; Video Conference</p>
+                        <p class="text-sm text-textSecondary font-light leading-relaxed mb-6">
+                            Ideal for parsing codebase review systems, discussing internship architectures, or executing direct core computer science collaboration dialogs.
+                        </p>
+                        <div class="text-xs font-mono text-accentBlue flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> GMT +6 (Sylhet Time)
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-7 p-8 flex flex-col justify-between">
+                        <div>
+                            <label class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-3">1. Select Target Date</label>
+                            <input type="date" id="bookingDate" value="2026-05-25" class="w-full bg-bgPrimary border border-white/5 focus:border-accentPurple/40 rounded-xl px-4 py-3 text-sm text-textPrimary focus:outline-none mb-6 font-mono text-center">
+                            
+                            <label class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-3">2. Available Intervals</label>
+                            <div class="grid grid-cols-3 gap-2" id="timeSlots">
+                                <button onclick="selectTime(this)" class="py-2.5 text-xs font-mono rounded-lg border border-white/5 bg-bgPrimary text-textSecondary hover:border-accentBlue hover:text-textPrimary transition-all">10:00 AM</button>
+                                <button onclick="selectTime(this)" class="py-2.5 text-xs font-mono rounded-lg border border-white/5 bg-bgPrimary text-textSecondary hover:border-accentBlue hover:text-textPrimary transition-all">02:30 PM</button>
+                                <button onclick="selectTime(this)" class="py-2.5 text-xs font-mono rounded-lg border border-white/5 bg-bgPrimary text-textSecondary hover:border-accentBlue hover:text-textPrimary transition-all">04:00 PM</button>
+                            </div>
+                        </div>
+                        
+                        <button onclick="confirmBooking()" class="w-full mt-8 py-3.5 rounded-xl bg-gradient-to-r from-accentBlue to-accentPurple text-white font-medium text-sm shadow-lg shadow-accentPurple/10 hover:opacity-95 active:scale-[0.99] transition-all">
+                            Confirm Calendar Injection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="py-24 border-t border-white/5">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="font-heading font-bold text-3xl md:text-4xl text-textPrimary mb-4">Academic & Engineering Timeline</h2>
+            </div>
+            
+            <div class="relative border-l border-white/10 max-w-3xl mx-auto pl-8 space-y-16">
+                <div class="relative group">
+                    <div class="absolute -left-[39px] top-1.5 w-4 h-4 rounded-full bg-accentBlue border-4 border-bgPrimary ring-4 ring-accentBlue/20 group-hover:scale-120 transition-transform"></div>
+                    <span class="font-mono text-xs text-accentBlue mb-2 block font-medium">Academic Engine</span>
+                    <h3 class="text-xl font-semibold text-textPrimary">BSc in Computer Science & Engineering</h3>
+                    <p class="text-sm text-textSecondary font-medium mb-3">Leading University, Sylhet</p>
+                    <p class="text-textSecondary text-sm font-light leading-relaxed">
+                        Building a deep theoretical framework in core computation, software patterns, data engineering systems, and mathematical foundations.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 border-t border-white/5 mb-16">
+            <div class="bg-surface/60 border border-white/5 rounded-3xl p-8 md:p-14 relative overflow-hidden shadow-2xl">
+                <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-accentPurple/5 rounded-full blur-[100px] pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 relative z-10">
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <h2 class="font-heading font-bold text-3xl md:text-4xl text-textPrimary mb-4">Let's Build Something Exceptional</h2>
+                            <p class="text-textSecondary text-base leading-relaxed mb-8 font-light">
+                                Connect with me via my networks or initiate a project request using the interface framework.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-4 text-sm font-mono text-textSecondary">
+                            <a href="mailto:itslahin71@gmail.com" class="flex items-center gap-3.5 hover:text-textPrimary transition-colors group">
+                                <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-accentBlue group-hover:bg-accentBlue/10 border border-white/5 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                                </div> 
+                                itslahin71@gmail.com
+                            </a>
+                            
+                            <div class="flex flex-wrap gap-3 pt-4">
+                                <a href="https://linkedin.com/in/shahadat-hossain-lahin-b0479333a" target="_blank" title="LinkedIn" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-textSecondary hover:text-textPrimary border border-white/5 hover:bg-white/10 hover:border-accentBlue/30 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                </a>
+                                <a href="https://facebook.com/sh.lahin" target="_blank" title="Facebook" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-textSecondary hover:text-textPrimary border border-white/5 hover:bg-white/10 hover:border-accentBlue/30 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                                </a>
+                                <a href="https://instagram.com/_laahin_" target="_blank" title="Instagram" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-textSecondary hover:text-textPrimary border border-white/5 hover:bg-white/10 hover:border-accentPurple/30 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="lg:col-span-7 space-y-4" onsubmit="event.preventDefault(); window.location.href = 'mailto:itslahin71@gmail.com?subject=' + encodeURIComponent(document.getElementById('subject').value) + '&body=' + encodeURIComponent(document.getElementById('message').value);">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" required class="w-full bg-bgPrimary border border-white/5 focus:border-accentBlue/40 focus:ring-1 focus:ring-accentBlue/20 rounded-xl px-4 py-3.5 text-sm text-textPrimary placeholder:text-textSecondary/30 focus:outline-none transition-all">
+                            <input type="email" placeholder="Email Address" required class="w-full bg-bgPrimary border border-white/5 focus:border-accentBlue/40 focus:ring-1 focus:ring-accentBlue/20 rounded-xl px-4 py-3.5 text-sm text-textPrimary placeholder:text-textSecondary/30 focus:outline-none transition-all">
+                        </div>
+                        <input id="subject" type="text" placeholder="Project Objective / Subject" required class="w-full bg-bgPrimary border border-white/5 focus:border-accentBlue/40 focus:ring-1 focus:ring-accentBlue/20 rounded-xl px-4 py-3.5 text-sm text-textPrimary placeholder:text-textSecondary/30 focus:outline-none transition-all">
+                        <textarea id="message" placeholder="Tell me about your architectural objectives or engineering needs..." required rows="5" class="w-full bg-bgPrimary border border-white/5 focus:border-accentBlue/40 focus:ring-1 focus:ring-accentBlue/20 rounded-xl px-4 py-3.5 text-sm text-textPrimary placeholder:text-textSecondary/30 focus:outline-none transition-all resize-none"></textarea>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-textPrimary text-bgPrimary font-medium hover:bg-textSecondary active:scale-[0.98] transition-all text-sm shadow-xl">
+                            Initiate Email Handshake
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-white/5 py-10 text-center text-xs font-mono text-textSecondary/40 tracking-wider">
+        &copy; 2026 Lahin. Built with absolute programmatic precision.
+    </footer>
+
+    <script>
+        // Track card coordinates for cursor accent border reflection
+        const cards = document.querySelectorAll('.premium-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Interactive simulated calendar picking functions
+        let activeTimeSlot = '';
+        function selectTime(element) {
+            document.querySelectorAll('#timeSlots button').forEach(btn => {
+                btn.classList.remove('border-accentBlue', 'text-textPrimary', 'bg-accentBlue/10');
+            });
+            element.classList.add('border-accentBlue', 'text-textPrimary', 'bg-accentBlue/10');
+            activeTimeSlot = element.innerText;
+        }
+
+        function confirmBooking() {
+            const dateChosen = document.getElementById('bookingDate').value;
+            if(!activeTimeSlot) {
+                alert('Please pick an interval window slot first.');
+                return;
+            }
+            window.location.href = `mailto:itslahin71@gmail.com?subject=Sync Requested: ${dateChosen}&body=Hi Lahin, requesting synchronization alignment block at ${activeTimeSlot} on ${dateChosen}.`;
+        }
+    </script>
+</body>
+</html>
